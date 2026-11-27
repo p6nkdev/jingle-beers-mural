@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2A0101">
+<title>Jingle Beers · Atlética ZL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,900;1,900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festa de fim de ano da Atlética, calorosa e meio emotiva, falando com a galera.
+   IDEA: o story de evento da ZL, com bolhas de cerveja subindo feito neve ao contrário.
+   PICTURE: escudo da coruja + JINGLE BEERS gigante sobre pinceladas vinho; depois o formulário.
+   COLOUR and TYPE: noite/vinho de fundo, ouro na ação, creme nos campos. Anton, Montserrat 900, Open Sans.
+   LAYOUT: uma coluna mobile first, máx. 560px; mural de recados abaixo; #qr vira cartaz pra imprimir. */
+:root{
+  --zl-vinho:#6E0D0D;--zl-vermelho:#9B0B0B;--zl-noite:#2A0101;--zl-ouro:#EDAC03;--zl-ouro-suave:#E9B23A;
+  --zl-preto:#111111;--zl-creme:#FBF5E6;--zl-texto:#1E1414;--zl-texto-2:#6F5F5C;--zl-linha:#E3DAD6;--zl-erro:#B3261E;--zl-rosa:#F2CFC8;
+  --t:"Anton",Impact,sans-serif;--c:"Montserrat",sans-serif;--f:"Open Sans",Arial,sans-serif;
+  --raio:10px;--raio-card:14px;color-scheme:dark
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+img{height:auto;max-width:100%}
+html{background:var(--zl-noite)}
+body{margin:0;color:#F4EBE9;font:16px/1.55 var(--f);overflow-x:clip;min-height:100svh;
+  background:
+   repeating-linear-gradient(118deg,transparent 0 22px,rgba(155,11,11,.22) 22px 30px,transparent 30px 58px,rgba(110,13,13,.35) 58px 64px),
+   radial-gradient(140% 900px at 50% 0%,#6E0D0D 0%,#2A0101 70%);background-color:var(--zl-noite)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+button,input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--zl-ouro);outline-offset:2px}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:28px 0 8px;isolation:isolate}
+.bolhas{position:absolute;inset:0 -16px;overflow:hidden;z-index:-1;pointer-events:none}
+.bolhas i{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid rgba(237,172,3,.55);background:radial-gradient(circle at 35% 30%,rgba(255,240,190,.55),rgba(237,172,3,.08) 60%);animation:sobe linear infinite}
+@keyframes sobe{to{transform:translate(var(--dx),-110vh)}}
+@media (prefers-reduced-motion:reduce){.bolhas i{animation:none;opacity:.5;bottom:auto}}
+.escudo{width:132px;height:auto;display:block;margin:0 auto 18px;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+.quem{font:600 13px/1.3 var(--f);color:var(--zl-rosa);margin:0 0 6px}
+h1{font:400 clamp(64px,21vw,116px)/.9 var(--t);margin:0;text-transform:uppercase;letter-spacing:.01em}
+h1 span{display:block}h1 .b{color:var(--zl-ouro)}
+.sub{display:inline-block;margin:16px 0 0;padding:8px 16px;border-radius:999px;background:var(--zl-preto);color:var(--zl-ouro);font:italic 900 clamp(13px,3.6vw,16px)/1.2 var(--c);text-transform:uppercase}
+.info{margin:12px 0 0;color:#E9D9D5;font-size:15px}
+.intro{margin:22px auto 0;max-width:40ch;color:#F4EBE9;font-size:16px;text-wrap:balance}
+
+/* card form */
+.card{color-scheme:light;background:var(--zl-creme);color:var(--zl-texto);border-radius:var(--raio-card);padding:22px 18px 20px;margin:24px 0 0;box-shadow:0 18px 40px rgba(0,0,0,.45);position:relative}
+label,.lbl{display:block;font:700 13px/1.3 var(--f);color:var(--zl-texto);margin:0 0 6px}
+.campo{margin:0 0 16px}
+input[type=text],textarea{width:100%;font-size:16px;color:var(--zl-texto);background:#fff;border:1.5px solid var(--zl-linha);border-radius:var(--raio);padding:12px 14px;min-height:48px}
+input::placeholder,textarea::placeholder{color:#9A8A86}
+input:focus,textarea:focus{border-color:var(--zl-ouro);outline:2px solid var(--zl-ouro);outline-offset:0}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
+.conta{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--zl-texto-2);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--zl-linha);background:#fff;color:var(--zl-texto);font:700 14px/1 var(--f);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--zl-preto);border-color:var(--zl-preto);color:var(--zl-ouro)}
+#paraOutro{margin-top:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:var(--raio);background:var(--zl-ouro);color:#1D1300;font:900 17px/1 var(--c);text-transform:uppercase;cursor:pointer;box-shadow:0 4px 0 #9a6f00}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #9a6f00}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn svg{width:22px;height:22px}
+.erro{color:var(--zl-erro);font:600 14px/1.4 var(--f);margin:10px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.teste{margin:12px 0 0;font-size:12.5px;color:var(--zl-texto-2);text-align:center}
+
+/* sucesso */
+.ok{text-align:center;padding:8px 0 4px}
+.ok .brinde{width:84px;height:84px;margin:0 auto 10px;display:block}
+.ok h2{font:400 40px/1 var(--t);text-transform:uppercase;color:var(--zl-vinho);margin:0 0 8px}
+.ok p{margin:0 0 18px;color:var(--zl-texto-2)}
+.btn2{min-height:48px;padding:12px 18px;border-radius:var(--raio);border:1.5px solid var(--zl-linha);background:#fff;color:var(--zl-texto);font:700 15px/1 var(--f);cursor:pointer}
+
+/* mural */
+.mural{padding:40px 0 20px}
+.mural-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+.mural h2{font:400 34px/1 var(--t);text-transform:uppercase;margin:0}
+.qtd{font:700 13px/1 var(--f);color:var(--zl-ouro);white-space:nowrap}
+.lista{display:grid;gap:12px}
+.msg{background:rgba(17,17,17,.55);border:1px solid rgba(237,172,3,.22);border-radius:var(--raio-card);padding:16px 16px 14px;backdrop-filter:blur(2px)}
+.msg:nth-child(3n+2){background:rgba(110,13,13,.6)}
+.msg p{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.msg footer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:#CDB9B5}
+.msg b{color:#fff;font-weight:700}
+.tag{background:var(--zl-ouro);color:#1D1300;font:900 11px/1 var(--c);text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.vazio{text-align:center;color:#E9D9D5;padding:26px 16px;border:1.5px dashed rgba(237,172,3,.4);border-radius:var(--raio-card)}
+.mais{margin:14px auto 0;display:block}
+.rodape{text-align:center;padding:28px 0 40px;color:#CDB9B5;font-size:13px}
+.rodape img{width:72px;display:block;margin:0 auto 10px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+.rodape b{font:900 13px/1 var(--c);color:var(--zl-ouro);letter-spacing:.02em}
+
+
+/* páginas */
+.cta{margin:24px 0 0}
+.cta .btn{text-decoration:none}
+#vMural .mural{padding-top:32px}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
+.voltar{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;background:rgba(17,17,17,.6);color:#F4EBE9;text-decoration:none;font:700 14px/1 var(--f)}
+.voltar svg{width:20px;height:20px}
+.topo img{width:72px}
+.h1p{font-size:clamp(52px,16vw,84px);margin-top:14px}
+#vRecado .sub{margin-top:12px}
+#vRecado .card{margin-top:20px}
+.ok .acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ok .acoes .btn{width:auto;padding:0 20px;min-height:48px;font-size:15px;text-decoration:none}
+
+/* cartaz do QR (#qr) */
+.cartaz{display:none}
+body.modo-qr main{display:none}
+body.modo-qr .cartaz{display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 20px 40px;max-width:560px;margin:0 auto}
+.cartaz img.e{width:110px;margin-bottom:12px}
+.cartaz .qrbox{background:var(--zl-creme);padding:18px;border-radius:18px;margin:24px 0 18px;width:min(78vw,340px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.cartaz .qrbox svg{display:block;width:100%;height:auto}
+.cartaz .chamada{font:italic 900 clamp(18px,5vw,24px)/1.15 var(--c);text-transform:uppercase;margin:0 0 8px}
+.cartaz .url{font-size:13px;color:#CDB9B5;overflow-wrap:anywhere}
+.cartaz .aviso{margin-top:14px;font-size:13px;color:var(--zl-rosa)}
+@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div id="vMural">
+    <header class="hero">
+      <div class="bolhas" aria-hidden="true" id="bolhas"></div>
+      <img class="escudo" src="/logo.webp" alt="Escudo da Atlética Fatec Zona Leste" width="240" height="208">
+      <p class="quem">Atlética Fatec Zona Leste apresenta</p>
+      <h1><span>Jingle</span><span class="b">Beers</span></h1>
+      <p class="sub">Ressaca da P2 · Despedida da gestão</p>
+      <p class="info" id="info" hidden></p>
+      <p class="intro">O mural do rolê. Deixa um recado pra galera toda: pros amigos, pra gestão que tá se despedindo, pro rolê.</p>
+    </header>
+
+    <div class="cta"><a class="btn" href="#recado">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Deixar meu recado</span></a></div>
+
+    <section class="mural" aria-labelledby="muralT">
+      <div class="mural-top"><h2 id="muralT">Mural</h2><span class="qtd" id="qtd"></span></div>
+      <div class="lista" id="lista"><div class="vazio">Carregando os recados…</div></div>
+      <button class="btn2 mais" id="mais" type="button" hidden>Ver mais recados</button>
+    </section>
+
+  </div>
+
+  <div id="vRecado" hidden>
+    <nav class="topo">
+      <a class="voltar" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Ver o mural</a>
+      <img src="/logo.webp" alt="Atlética Fatec ZL" width="240" height="208">
+    </nav>
+    <h1 class="h1p"><span>Deixe seu</span><span class="b">recado</span></h1>
+    <p class="sub">Jingle Beers · Mural do rolê</p>
+
+    <section class="card" id="card" aria-live="polite">
+      <form id="form" novalidate>
+        <div class="campo">
+          <label for="msg">Sua mensagem</label>
+          <textarea id="msg" maxlength="500" required placeholder="Escreve aqui…"></textarea>
+          <div class="conta"><span id="msgErro" class="erro" style="margin:0" hidden>Escreve pelo menos uma frase.</span><span id="conta">0/500</span></div>
+        </div>
+
+        <div class="campo">
+          <label for="nome">Seu nome</label>
+          <input type="text" id="nome" maxlength="40" autocomplete="nickname" required placeholder="Como a galera te chama">
+          <p id="nomeErro" class="erro" style="margin:6px 0 0" hidden>Coloca seu nome pra galera saber quem mandou.</p>
+        </div>
+
+        <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" id="site" tabindex="-1" autocomplete="off"></label></div>
+
+        <button class="btn" id="enviar" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+          <span>Enviar mensagem</span>
+        </button>
+        <p class="erro" id="erro" hidden></p>
+        <p class="teste" id="teste" hidden>Prévia: os recados ainda não são salvos.</p>
+      </form>
+    </section>
+  </div>
+
+  <footer class="rodape">
+    <img src="/logo.webp" alt="" width="240" height="208">
+    <b>@ATLETICAFATECZL</b>
+  </footer>
+</main>
+
+<section class="cartaz" aria-label="Cartaz com QR code">
+  <img class="e" src="/logo.webp" alt="Escudo da Atlética Fatec Zona Leste" width="240" height="208">
+  <h1><span>Jingle</span><span class="b">Beers</span></h1>
+  <p class="sub">Ressaca da P2 · Despedida da gestão</p>
+  <div class="qrbox" id="qrbox"></div>
+  <p class="chamada">Aponta a câmera e deixa<br>seu recado no mural</p>
+  <p class="url" id="qrurl"></p>
+  <p class="aviso" id="qraviso" hidden>Abrindo por localhost: defina URL_PUBLICA no .env pra o QR apontar pro endereço certo.</p>
+</section>
+
+<script src="/qrcode.min.js"></script>
+<script src="/config.js"></script>
+<script>
+{
+const C = window.JB_CONFIG || {};
+const CONFIG = { ENDPOINT: "/api/recados", URL_PUBLICA: C.URL_PUBLICA || "", INFO: C.INFO || "" };
+
+const $ = id => document.getElementById(id);
+const demo = !CONFIG.ENDPOINT;
+let todas = [], visiveis = 20, enviando = false;
+
+if (CONFIG.INFO) { $("info").textContent = CONFIG.INFO; $("info").hidden = false; }
+if (demo) $("teste").hidden = false;
+
+// bolhas
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bol = $("bolhas");
+for (let i = 0; i < 18; i++) {
+  const b = document.createElement("i"), s = 6 + Math.random() * 16;
+  b.style.cssText = `left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${(Math.random()*40-20).toFixed(0)}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s` + (reduz ? `;top:${Math.random()*90}%` : "");
+  bol.appendChild(b);
+}
+
+// contador + rascunho
+const msg = $("msg");
+const conta = () => { $("conta").textContent = msg.value.length + "/500"; };
+try { msg.value = localStorage.getItem("jb-rascunho") || ""; $("nome").value = localStorage.getItem("jb-nome") || ""; } catch (e) {}
+conta();
+msg.addEventListener("input", () => { conta(); $("msgErro").hidden = true; try { localStorage.setItem("jb-rascunho", msg.value); } catch (e) {} });
+$("nome").addEventListener("input", () => { $("nomeErro").hidden = true; });
+
+// enviar
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (enviando) return;
+  const texto = msg.value.trim();
+  const nome = $("nome").value.trim();
+  if (texto.length < 2) { $("msgErro").hidden = false; msg.focus(); return; }
+  if (nome.length < 2) { $("nomeErro").hidden = false; $("nome").focus(); return; }
+  const dados = {
+    nome,
+    para: "Todo mundo",
+    mensagem: texto,
+    site: $("site").value
+  };
+  enviando = true; $("enviar").disabled = true; $("erro").hidden = true;
+  $("enviar").querySelector("span").textContent = "Enviando…";
+  try {
+    if (demo) {
+      await new Promise(r => setTimeout(r, 600));
+      todas.unshift({ ...dados, data: new Date().toISOString() });
+      render();
+    } else {
+      const r = await fetch(CONFIG.ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw Object.assign(new Error("falhou"), { msg: j.erro });
+      carregar();
+    }
+    try { localStorage.removeItem("jb-rascunho"); localStorage.setItem("jb-nome", dados.nome); } catch (e) {}
+    sucesso();
+  } catch (err) {
+    $("erro").textContent = err.msg || "Não deu pra enviar agora. Confere a internet e tenta de novo, seu texto continua aqui.";
+    $("erro").hidden = false;
+  } finally {
+    enviando = false; $("enviar").disabled = false;
+    $("enviar").querySelector("span").textContent = "Enviar mensagem";
+  }
+});
+
+function sucesso() {
+  const card = $("card"), form = $("form");
+  form.hidden = true;
+  const ok = document.createElement("div");
+  ok.className = "ok";
+  ok.innerHTML = `<svg class="brinde" viewBox="0 0 84 84" aria-hidden="true">
+    <circle cx="42" cy="42" r="42" fill="#111"/>
+    <g transform="rotate(-14 30 46)"><rect x="18" y="30" width="22" height="32" rx="4" fill="#EDAC03"/><rect x="18" y="26" width="22" height="9" rx="4" fill="#FBF5E6"/><path d="M40 38h5a5 5 0 0 1 0 10h-5" fill="none" stroke="#EDAC03" stroke-width="4"/></g>
+    <g transform="rotate(14 54 46)"><rect x="44" y="30" width="22" height="32" rx="4" fill="#E9B23A"/><rect x="44" y="26" width="22" height="9" rx="4" fill="#FBF5E6"/><path d="M44 38h-5a5 5 0 0 0 0 10h5" fill="none" stroke="#E9B23A" stroke-width="4"/></g>
+    <circle cx="42" cy="17" r="3" fill="#FBF5E6"/><circle cx="34" cy="13" r="2" fill="#FBF5E6"/><circle cx="50" cy="12" r="2.4" fill="#FBF5E6"/></svg>
+    <h2>Valeu!</h2><p>Seu recado já tá no mural.</p>
+    <div class="acoes"><a class="btn" href="#">Ver o mural</a><button class="btn2" type="button">Mandar outro</button></div>`;
+  ok.querySelector("button").onclick = () => { limpar(); msg.focus(); };
+  card.appendChild(ok);
+  card.scrollIntoView({ behavior: reduz ? "auto" : "smooth", block: "center" });
+}
+
+// mural
+function quando(iso) {
+  const d = new Date(iso); if (isNaN(d)) return "";
+  const min = Math.round((Date.now() - d) / 60000);
+  if (min < 1) return "agora";
+  if (min < 60) return `há ${min} min`;
+  if (min < 24 * 60) return `há ${Math.round(min / 60)} h`;
+  return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" });
+}
+function render() {
+  const lista = $("lista");
+  lista.textContent = "";
+  $("qtd").textContent = todas.length ? `${todas.length} ${todas.length === 1 ? "recado" : "recados"}` : "";
+  if (!todas.length) {
+    const v = document.createElement("div"); v.className = "vazio";
+    v.textContent = "Nenhum recado ainda. Abre os trabalhos!";
+    lista.appendChild(v); $("mais").hidden = true; return;
+  }
+  for (const m of todas.slice(0, visiveis)) {
+    const a = document.createElement("article"); a.className = "msg";
+    const p = document.createElement("p"); p.textContent = m.mensagem;
+    const f = document.createElement("footer");
+    const b = document.createElement("b"); b.textContent = m.nome || "";
+    const q = document.createElement("span"); q.textContent = quando(m.data);
+    f.append(b, q); a.append(p, f); lista.appendChild(a);
+  }
+  $("mais").hidden = todas.length <= visiveis;
+}
+$("mais").onclick = () => { visiveis += 20; render(); };
+
+async function carregar() {
+  if (demo) { render(); return; }
+  try {
+    const r = await fetch(CONFIG.ENDPOINT + "?t=" + Date.now());
+    const j = await r.json();
+    if (j.ok && Array.isArray(j.mensagens)) { todas = j.mensagens; render(); }
+  } catch (e) {
+    if (!todas.length) $("lista").innerHTML = '<div class="vazio">Não deu pra carregar o mural agora.</div>';
+  }
+}
+
+function limpar() {
+  const ok = $("card").querySelector(".ok"); if (ok) ok.remove();
+  msg.value = ""; conta(); $("form").hidden = false;
+}
+
+// páginas: mural (padrão), #recado (formulário), #qr (cartaz)
+function modo() {
+  const h = location.hash, qr = h === "#qr", rec = h === "#recado";
+  document.body.classList.toggle("modo-qr", qr);
+  document.body.classList.toggle("v-mural", !qr && !rec);
+  $("vMural").hidden = rec; $("vRecado").hidden = !rec;
+  if (rec && $("card").querySelector(".ok")) limpar();
+  if (!qr) scrollTo(0, 0);
+  if (!qr || $("qrbox").firstChild) return;
+  const url = CONFIG.URL_PUBLICA || location.href.split("#")[0];
+  $("qraviso").hidden = !!CONFIG.URL_PUBLICA || !/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
+  try {
+    const q = qrcode(0, "M"); q.addData(url); q.make();
+    $("qrbox").innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+  } catch (e) { $("qrbox").textContent = "QR indisponível"; }
+  $("qrurl").textContent = url.replace(/^https?:\/\//, "");
+}
+addEventListener("hashchange", modo);
+modo();
+
+carregar();
+if (!demo) setInterval(() => { if (!document.hidden) carregar(); }, 30000);
+}
+</script>
+</body>
+</html>

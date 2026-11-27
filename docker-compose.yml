@@ -1,0 +1,13 @@
+services:
+  mural:
+    build: .
+    container_name: jingle-beers
+    restart: unless-stopped
+    ports:
+      - "${PORTA:-3000}:3000"
+    env_file: .env
+    volumes:
+      - recados:/app/data
+
+volumes:
+  recados:

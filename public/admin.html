@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#6E0D0D">
+<title>Moderação · Jingle Beers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Moderação do mural: interface de sistema do manual (vinho no cabeçalho, ouro na ação, creme nos campos). */
+:root{--vinho:#6E0D0D;--ouro:#EDAC03;--preto:#111;--creme:#FBF5E6;--texto:#1E1414;--texto-2:#6F5F5C;--linha:#E3DAD6;--erro:#B3261E;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--creme:#140C0C;--texto:#F4EBE9;--texto-2:#B9A7A3;--linha:#3A2A2A;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--creme);color:var(--texto);font:15px/1.5 "Open Sans",Arial,sans-serif}
+header{background:var(--vinho);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+header img{width:48px;height:auto}
+header h1{font:400 26px/1 "Anton",Impact,sans-serif;text-transform:uppercase;margin:0}
+header small{display:block;font:600 12px/1.3 "Open Sans";color:#F2CFC8;margin-top:4px}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+button,input{font:inherit}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+input{width:100%;font-size:16px;padding:12px 14px;min-height:48px;border:1.5px solid var(--linha);border-radius:10px;background:transparent;color:var(--texto)}
+.btn{min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--ouro);color:#1D1300;font:900 14px/1 "Montserrat",sans-serif;text-transform:uppercase;cursor:pointer}
+.sec{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--linha);background:transparent;color:var(--texto);font:700 13px/1 "Open Sans";cursor:pointer}
+.del{color:var(--erro)}
+.login{display:grid;gap:12px;max-width:360px;margin:40px auto}
+.erro{color:var(--erro);font-weight:600;margin:0}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 16px}
+.filtros{display:flex;gap:6px}
+.filtros button[aria-pressed=true]{background:var(--preto);color:var(--ouro);border-color:var(--preto)}
+.cont{color:var(--texto-2);font-size:13px}
+.r{border:1px solid var(--linha);border-radius:14px;padding:14px;margin:0 0 10px}
+.r.oc{opacity:.55}
+.r p{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.r .m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--texto-2)}
+.r .m b{color:var(--texto)}
+.r .acoes{margin-left:auto;display:flex;gap:6px}
+.tag{background:var(--preto);color:var(--ouro);font:900 10px/1 "Montserrat";text-transform:uppercase;padding:4px 8px;border-radius:99px}
+.vazio{text-align:center;color:var(--texto-2);padding:30px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}
+.modal div{background:var(--creme);border-radius:14px;padding:20px;max-width:340px;display:grid;gap:14px}
+.modal p{margin:0}
+.modal .l{display:flex;gap:8px;justify-content:flex-end}
+</style>
+</head>
+<body>
+<header><img src="/logo.webp" alt=""><div><h1>Moderação do mural</h1><small>Jingle Beers · Atlética Fatec ZL</small></div></header>
+<main>
+  <form class="login" id="login">
+    <label for="senha"><b>Senha da gestão</b></label>
+    <input type="password" id="senha" autocomplete="current-password" required>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="erro" id="loginErro" hidden></p>
+  </form>
+
+  <section id="painel" hidden>
+    <div class="barra">
+      <div class="filtros" role="group" aria-label="Filtro">
+        <button class="sec" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="sec" data-f="visiveis" aria-pressed="false">No mural</button>
+        <button class="sec" data-f="ocultos" aria-pressed="false">Ocultos</button>
+      </div>
+      <span class="cont" id="cont"></span>
+    </div>
+    <div id="lista"></div>
+  </section>
+</main>
+<div class="modal" id="modal" hidden><div><p>Apagar esse recado de vez? Não dá pra desfazer.</p><div class="l"><button class="sec" id="nao">Cancelar</button><button class="btn" id="sim" style="background:var(--erro);color:#fff">Apagar</button></div></div></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+let senha = "", recados = [], filtro = "todos", apagarId = null;
+try { senha = sessionStorage.getItem("jb-admin") || ""; } catch (e) {}
+
+async function api(caminho, opts = {}) {
+  const r = await fetch("/api/admin/" + caminho, { ...opts, headers: { "Content-Type": "application/json", Authorization: "Bearer " + senha } });
+  if (r.status === 401) { sair("Senha errada."); throw new Error("401"); }
+  return r.json();
+}
+function sair(msg) {
+  senha = ""; try { sessionStorage.removeItem("jb-admin"); } catch (e) {}
+  $("painel").hidden = true; $("login").hidden = false;
+  if (msg) { $("loginErro").textContent = msg; $("loginErro").hidden = false; }
+}
+async function carregar() {
+  const j = await api("recados");
+  recados = j.mensagens || [];
+  $("login").hidden = true; $("painel").hidden = false;
+  render();
+}
+function render() {
+  const l = $("lista"); l.textContent = "";
+  const vis = recados.filter(r => filtro === "todos" || (filtro === "ocultos" ? r.oculto : !r.oculto));
+  const oc = recados.filter(r => r.oculto).length;
+  $("cont").textContent = `${recados.length} recados · ${oc} ocultos`;
+  if (!vis.length) { const v = document.createElement("p"); v.className = "vazio"; v.textContent = "Nada por aqui."; l.appendChild(v); return; }
+  for (const r of vis) {
+    const a = document.createElement("article"); a.className = "r" + (r.oculto ? " oc" : "");
+    const p = document.createElement("p"); p.textContent = r.mensagem;
+    const m = document.createElement("div"); m.className = "m";
+    const b = document.createElement("b"); b.textContent = r.nome;
+    const d = document.createElement("span"); d.textContent = new Date(r.data).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    m.append(b, d);
+    if (r.oculto) { const t = document.createElement("span"); t.className = "tag"; t.textContent = "oculto"; m.append(t); }
+    const ac = document.createElement("div"); ac.className = "acoes";
+    const o = document.createElement("button"); o.className = "sec"; o.textContent = r.oculto ? "Mostrar" : "Ocultar";
+    o.onclick = async () => { o.disabled = true; await api("recados/" + r.id, { method: "PATCH", body: JSON.stringify({ oculto: !r.oculto }) }); r.oculto = r.oculto ? 0 : 1; render(); };
+    const x = document.createElement("button"); x.className = "sec del"; x.textContent = "Apagar";
+    x.onclick = () => { apagarId = r.id; $("modal").hidden = false; $("sim").focus(); };
+    ac.append(o, x); m.append(ac);
+    a.append(p, m); l.appendChild(a);
+  }
+}
+$("login").addEventListener("submit", async e => {
+  e.preventDefault(); $("loginErro").hidden = true;
+  senha = $("senha").value;
+  try { await carregar(); try { sessionStorage.setItem("jb-admin", senha); } catch (e) {} } catch (e) {}
+});
+document.querySelector(".filtros").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filtro = b.dataset.f;
+  for (const x of b.parentNode.children) x.setAttribute("aria-pressed", x === b);
+  render();
+});
+$("nao").onclick = () => { $("modal").hidden = true; };
+$("sim").onclick = async () => {
+  $("modal").hidden = true;
+  await api("recados/" + apagarId, { method: "DELETE" });
+  recados = recados.filter(r => r.id !== apagarId); render();
+};
+addEventListener("keydown", e => { if (e.key === "Escape") $("modal").hidden = true; });
+if (senha) carregar().catch(() => {});
+setInterval(() => { if (senha && !document.hidden) carregar().catch(() => {}); }, 30000);
+}
+</script>
+</body>
+</html>
